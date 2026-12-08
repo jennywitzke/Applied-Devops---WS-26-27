@@ -120,3 +120,30 @@ jobs:
             --repo "${{ github.repository }}" \
             --title "${{ github.ref_name }}" \
             --generate-notes
+
+  deploy-production:
+    needs: [validate, promote-release]
+    if: needs.validate.outputs.channel == 'release'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy promoted release and verify health & smoke checks
+        env:
+          IMAGE_REPO: ghcr.io/${{ needs.validate.outputs.owner }}/clinicapi
+        run: |
+          chmod +x deploy.sh
+          ./deploy.sh "${{ needs.validate.outputs.version }}" prod
+          curl -fsS http://localhost:8080/health
+          docker rm -f clinicapi-prod
