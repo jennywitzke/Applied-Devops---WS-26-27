@@ -134,7 +134,7 @@ jobs:
       - name: Start the container and wait for it
         run: |
           docker run -d --name app -p 8080:8080 "$IMAGE:$GITHUB_SHA"
-          curl --fail --silent --retry 30 --retry-delay 1 --retry-connrefused "$BASE_URL/health" > /dev/null
+          curl --fail --silent --retry 30 --retry-delay 1 --retry-all-errors "$BASE_URL/health" > /dev/null
 
       - name: Set up .NET for E2E tests
         uses: actions/setup-dotnet@v5
