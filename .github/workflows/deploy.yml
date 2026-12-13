@@ -1,0 +1,47 @@
+name: deploy
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: "test or production"
+        type: string
+        required: true
+      version:
+        description: "the image version (tag) to deploy"
+        type: string
+        required: true
+      image:
+        description: "the image name without the tag"
+        type: string
+        required: true
+
+jobs:
+  deploy:
+    name: deploy ${{ inputs.version }} to ${{ inputs.environment }}
+    runs-on: ${{ fromJSON(vars.DEPLOY_RUNNER || '"ubuntu-latest"') }}
+    environment: ${{ inputs.environment }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+          VERSION: ${{ inputs.version }}
+          IMAGE: ${{ inputs.image }}
+          APP_API_KEY: ${{ secrets.APP_API_KEY }}
+        run: deploy/deploy.sh "$ENVIRONMENT" "$VERSION"
+
+      - name: What is running
+        run: docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
