@@ -18,7 +18,7 @@ jobs:
       channel: ${{ steps.v.outputs.CHANNEL }}
       image: ${{ steps.v.outputs.IMAGE }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: v
@@ -77,7 +77,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       CHANNEL: ${{ needs.version.outputs.channel }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Create the release with generated notes and the deployment bundle
         run: |
           FLAGS=(--generate-notes)
