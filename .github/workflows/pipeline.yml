@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Set up .NET
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Build
@@ -63,7 +63,7 @@ jobs:
       - name: Prove jobs share no files (Task 1.2)
         run: ls -la src/ClinicApi/bin 2>&1 || true
       - name: Set up .NET
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Unit tests
@@ -85,7 +85,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Set up .NET
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Integration tests
@@ -137,7 +137,7 @@ jobs:
           curl --fail --silent --retry 30 --retry-delay 1 --retry-all-errors "$BASE_URL/health" > /dev/null
 
       - name: Set up .NET for E2E tests
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 
