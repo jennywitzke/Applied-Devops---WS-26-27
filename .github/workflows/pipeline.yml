@@ -117,7 +117,7 @@ jobs:
       - uses: docker/setup-buildx-action@v3
 
       - name: Build the image (the one that will be tested and released)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           load: true
